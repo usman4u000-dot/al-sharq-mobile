@@ -33,7 +33,7 @@ export default function BlogSection({ hideViewAll = false, posts = blogPosts }: 
         ...post,
         daysAgo,
         isWithin7Days,
-        displayModifiedDate: post.lastModified || post.date || 'October 26, 2026'
+        displayModifiedDate: post.lastModified || post.date || 'November 22, 2026'
       };
     });
   }, [posts]);
@@ -117,7 +117,7 @@ export default function BlogSection({ hideViewAll = false, posts = blogPosts }: 
                 to="/blog" 
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md shadow-red-500/20 active:scale-95 transition-all"
               >
-                <span>Explore All 246+ Articles</span>
+                <span>Explore All {posts.length}+ Articles</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>

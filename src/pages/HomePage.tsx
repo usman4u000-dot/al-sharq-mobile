@@ -209,7 +209,7 @@ export default function HomePage({ onBookNow }: HomePageProps) {
         <ExpressFixBanner onBookNow={onBookNow} />
         <SupportedBrands />
         {/* Real-Time Google Trends Live Demand Radar & QDF Intelligence */}
-        <section className="py-8 bg-slate-950">
+        <section className="py-12 bg-[#FAFAFA] dark:bg-slate-950 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Suspense fallback={null}>
               <GoogleTrendsLiveDemandRadar />

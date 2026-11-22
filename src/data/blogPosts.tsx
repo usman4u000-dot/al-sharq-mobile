@@ -17,6 +17,7 @@ import { seoBlogsAIAndCloud } from './seoBlogsAIAndCloud';
 import { seoBlogsDubaiTravelHotels } from './seoBlogsDubaiTravelHotels';
 import { seoBlogsTabletAccessoriesMaster } from './seoBlogsTabletAccessoriesMaster';
 import { seoBlogsGoogleTrendsHardware } from './seoBlogsGoogleTrendsHardware';
+import { seoBlogsNov2026Trends } from './seoBlogsNov2026Trends';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Smartphone, Monitor, ShoppingBag, Plug } from 'lucide-react';
 import iphone18BlogImg from '../assets/images/iphone_18_launch_1789772590090.jpg';
@@ -62,6 +63,7 @@ export const calculateReadTime = (post: BlogPost): string => {
 };
 
 export const blogPosts: BlogPost[] = [
+  ...seoBlogsNov2026Trends,
   ...seoBlogsGoogleTrendsHardware,
   ...seoBlogsTabletAccessoriesMaster,
   ...seoBlogsDubaiTravelHotels,

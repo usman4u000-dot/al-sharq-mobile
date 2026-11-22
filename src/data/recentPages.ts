@@ -50,6 +50,50 @@ export function filterWithinDays<T extends { dateAdded?: string; lastModified?: 
  */
 export const recentPages: RecentPageItem[] = [
   {
+    id: 'nov-national-day-deals',
+    title: '55th UAE National Day & White Friday iPhone 18 Deals Guide',
+    url: '/blog/uae-national-day-white-friday-iphone-18-trade-in-deals-sharjah-2026',
+    image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+    category: 'Breakout Deals',
+    description: '20% below mall wholesale pricing on sealed iPhone 18 Pro Max & Galaxy S26 Ultra plus +15% trade-in bonus in Muwaileh.',
+    dateAdded: '2026-11-22',
+    badge: 'Trending #1',
+    priority: '0.95'
+  },
+  {
+    id: 'nov-university-finals-macbook',
+    title: 'University City Finals Week: 90-Min MacBook & Thesis SSD Fix',
+    url: '/blog/university-city-sharjah-finals-macbook-laptop-emergency-repair-2026',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+    category: 'Student Emergency',
+    description: 'Same-day M4/M3 Retina display swaps, epoxy hinge rebuilds, and thesis SSD data recovery with code CAMPUS15.',
+    dateAdded: '2026-11-22',
+    badge: 'Exam Express',
+    priority: '0.95'
+  },
+  {
+    id: 'nov-winter-moisture-usbc',
+    title: 'Winter Rain & Fog: "Liquid Detected in USB-C Port" Ultrasonic Fix',
+    url: '/blog/uae-winter-rain-liquid-detected-usbc-port-ultrasonic-repair-2026',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    category: 'Winter Protocol',
+    description: 'Free 165Hz acoustic speaker moisture purge and AED 100 ultrasonic chemical de-oxidation bath in Sharjah.',
+    dateAdded: '2026-11-21',
+    badge: 'Weather Alert',
+    priority: '0.95'
+  },
+  {
+    id: 'nov-iphone18-s26-bootloop',
+    title: 'iPhone 18 Bootloop & Samsung S26 Green Line Data-Safe Repair',
+    url: '/blog/iphone-18-samsung-s26-update-bootloop-green-line-repair-sharjah-2026',
+    image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80',
+    category: 'Flagship Lab',
+    description: 'Zero-data-loss iOS update bootloop rescue, TrueTone EEPROM coding, and Galaxy S26 AMOLED replacement.',
+    dateAdded: '2026-11-20',
+    badge: 'QDF Breakout',
+    priority: '0.95'
+  },
+  {
     id: 'tablet-accessories',
     title: 'Tablet & iPad Accessories Protection Hub Sharjah',
     url: '/product-category/tablet-accessories',
@@ -57,7 +101,7 @@ export const recentPages: RecentPageItem[] = [
     category: 'Protection Hub',
     description: 'Shockproof heavy-duty cases, matte paper-feel films, and alloy stylus tips benchmarked against ceramic tile drops.',
     dateAdded: '2026-10-23',
-    badge: 'Newly Launched',
+    badge: 'Protection Hub',
     priority: '0.95'
   },
   {
@@ -68,7 +112,7 @@ export const recentPages: RecentPageItem[] = [
     category: 'Breakout Intel',
     description: 'Real-time laboratory analysis of heat degradation, swollen batteries, and ceramic tile impact across Sharjah and Dubai.',
     dateAdded: '2026-10-23',
-    badge: 'QDF Breakout',
+    badge: 'Archive Intel',
     priority: '0.95'
   },
   {
