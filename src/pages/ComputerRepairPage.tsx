@@ -1,5 +1,5 @@
 import React from 'react';
-import { Laptop, Zap, Wrench, Monitor, HardDrive, ArrowRight, Cpu, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Laptop, Zap, Wrench, Monitor, HardDrive, ArrowRight, Cpu, ShieldCheck, CheckCircle2, Phone, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -43,8 +43,8 @@ export default function ComputerRepairPage({ onBookNow }: { onBookNow: (service?
     <>
       <Helmet>
         <link rel="canonical" href="https://allsharq.com/computer-repair" />
-        <title>Laptop & MacBook Repair Sharjah | SSD Upgrades & PC Fix | Al Sharq Mobile Phone & Computer Trading LLC (Techfix & Gidgets)</title>
-        <meta name="description" content="Professional computer solutions in Sharjah. Specialist MacBook logic board repair, SSD upgrades, and Windows/macOS support. 12+ years of experience fixing Dell, HP, Lenovo, and Apple. Revive your slow laptop today at Al Sharq Mobile Phone & Computer Trading LLC (Techfix & Gidgets)." />
+        <title>Computer Repair Sharjah | PC, iMac &amp; SSD Fix | Al Sharq</title>
+        <meta name="description" content="Trusted computer &amp; PC repair shop in Muwaileh, Sharjah. Custom gaming rigs, iMac, NVMe SSD upgrades, power supply &amp; OS recovery. Open daily 9AM–11PM." />
       </Helmet>
 
       <div className="pt-24 pb-16 bg-slate-50 dark:bg-slate-900 min-h-screen transition-colors duration-300">
@@ -65,15 +65,58 @@ export default function ComputerRepairPage({ onBookNow }: { onBookNow: (service?
               <div className="inline-flex items-center justify-center p-3 bg-brand-orange/10 rounded-2xl mb-6">
                 <Laptop className="w-8 h-8 text-brand-orange" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-brand-blue dark:text-white mb-6 leading-tight">
-                Computer & Laptop Solutions
+              <h1 className="text-4xl md:text-5xl font-black text-[#1E1E1E] dark:text-white mb-4 leading-tight text-left">
+                Computer Repair Sharjah &amp; PC Lab
               </h1>
-              <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
-                Professional Computing Solutions
+              <h2 className="text-xl sm:text-2xl font-bold text-red-600 dark:text-red-400 mb-4 text-left">
+                Same-Day iMac, Desktop PC, Gaming Rig &amp; NVMe SSD Upgrades
               </h2>
-              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed font-medium">
-                Revive your tech with Sharjah’s most trusted computing specialists. At Al Sharq Mobile Phone & Computer Trading LLC (Techfix & Gidgets), we provide comprehensive solutions for MacBooks, Windows laptops, and custom PCs. Whether you need a high-speed <a href="#performance-boost" className="text-brand-orange hover:underline font-semibold">SSD upgrade</a> to boost 2026 performance or expert logic board repairs, our team has over a decade of technical expertise. We pride ourselves on transparent diagnostics and professional hardware support that keeps your home or business running smoothly.
+              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-[1.55] text-left mb-6">
+                Revive your slow or non-booting desktop, iMac, or workstation in Muwaileh, Sharjah. Our certified computer engineers perform <a href="#performance-boost" className="text-red-600 hover:underline font-semibold">high-speed NVMe SSD upgrades</a>, PSU/GPU repairs, OS installations, and chip-level motherboard fixes open daily 9AM–11PM.
               </p>
+
+              {/* Transparent Price & Conversion Strip */}
+              <div className="p-4 sm:p-6 rounded-[28px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-left">
+                <div className="grid grid-cols-3 gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Diagnostic</span>
+                    <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">FREE</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">OS / Virus Fix</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 120</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">NVMe SSD Boost</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 150+</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => onBookNow('Computer & PC Repair')}
+                    className="flex-1 min-w-[180px] px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Book Same-Day PC Fix</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href="https://wa.me/971507117043?text=Hello%20Al%20Sharq%20Mobile!%20I%20need%20computer%20repair%20in%20Sharjah."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-red-600" />
+                    <span>WhatsApp Quote</span>
+                  </a>
+                  <a
+                    href="tel:+971507117043"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-red-600" />
+                    <span>Call</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
             
             <motion.div

@@ -605,29 +605,29 @@ export default function ShopPage() {
   return (
     <>
       <Helmet>
-        <title>Wholesale Mobile Phones &amp; Gadgets Sharjah | 20% Below Retail | Al Sharq</title>
+        <title>Mobile Shop Sharjah (20% Off Market) | Al Sharq Mobile</title>
         <meta 
           name="description" 
-          content="Buy brand new sealed Apple iPhone 18, 17, 16, Samsung S26 Ultra, Watches &amp; MacBooks at 20% below retail in Sharjah. Express GCC delivery to Saudi Arabia, Oman, Bahrain, Kuwait &amp; Qatar with automated VIP restock alerts." 
+          content="Beat Sharjah Mobile Market prices! Sealed iPhone 18, S26 Ultra &amp; MacBooks 20% below mall retail in Muwaileh. Instant cash trade-in &amp; UAE/GCC delivery." 
         />
         <meta 
           name="keywords" 
-          content="Al Sharq Mobile Shop, iPhone 18 price Sharjah, iPhone 17 UAE wholesale, Samsung S26 Ultra discount UAE, buy phones wholesale Sharjah, Saudi Arabia iPhone delivery, Oman phone express UAE, Kuwait Qatar phone import Sharjah, ارخص محل جوالات في الشارقة" 
+          content="Mobile Shop Sharjah, Mobile Shop Near Me, Sharjah Mobile Market, Al Sharq Mobile Shop, iPhone 18 price Sharjah, Samsung S26 Ultra discount UAE, buy phones wholesale Sharjah, ارخص محل جوالات في الشارقة" 
         />
         <link rel="canonical" href="https://allsharq.com/shop" />
 
         {/* OpenGraph Social Card */}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Wholesale Mobile Phones &amp; Gadgets Sharjah | 20% Below Retail | Al Sharq" />
-        <meta property="og:description" content="Buy brand new sealed iPhone 18, 17, 16, Samsung S26 Ultra, Watches &amp; MacBooks at 20% below retail. Express shipping across UAE and GCC." />
+        <meta property="og:title" content="Mobile Shop Sharjah (20% Off Market) | Al Sharq Mobile" />
+        <meta property="og:description" content="Beat Sharjah Mobile Market prices! Sealed iPhone 18, S26 Ultra &amp; MacBooks 20% below mall retail in Muwaileh. Instant cash trade-in &amp; UAE/GCC delivery." />
         <meta property="og:url" content="https://allsharq.com/shop" />
         <meta property="og:image" content="https://allsharq.com/logo.png" />
         <meta property="og:site_name" content="Al Sharq Mobile Phone &amp; Computer Trading LLC" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Wholesale Mobile Phones &amp; Gadgets Sharjah | 20% Below Retail" />
-        <meta name="twitter:description" content="Buy brand new sealed iPhone 18, 17, 16, Samsung S26 Ultra &amp; MacBooks at 20% below mall prices. Automated restock alerts &amp; GCC delivery." />
+        <meta name="twitter:title" content="Mobile Shop Sharjah (20% Off Market) | Al Sharq Mobile" />
+        <meta name="twitter:description" content="Beat Sharjah Mobile Market prices! Sealed iPhone 18, S26 Ultra &amp; MacBooks 20% below mall retail in Muwaileh. Instant cash trade-in &amp; UAE/GCC delivery." />
         <meta name="twitter:image" content="https://allsharq.com/logo.png" />
 
         {/* Schema.org Store & Wholesale Catalog Structured Data */}
@@ -716,28 +716,28 @@ export default function ShopPage() {
                 </div>
               </div>
 
-              {/* Instant Call CTA Box */}
-              <div className="shrink-0 bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-6 rounded-3xl shadow-xl flex flex-col gap-3 w-full sm:w-auto text-center border border-slate-100 dark:border-slate-800">
-                <div className="text-xs uppercase font-extrabold text-gray-500 dark:text-gray-400">
-                  {isAr ? 'اتصل لحجز الجهاز وتثبيت السعر' : 'Call Sales Desk to Lock 20% Price'}
+              {/* Instant Call & Reserve CTA Box */}
+              <div className="shrink-0 bg-white dark:bg-slate-900 text-[#1E1E1E] dark:text-white p-6 rounded-[28px] shadow-xl flex flex-col gap-3 w-full sm:w-auto text-left border border-slate-100 dark:border-slate-800">
+                <div className="text-xs uppercase font-extrabold text-slate-500 dark:text-slate-400">
+                  {isAr ? 'احجز بالسعر المباشر فوراً' : 'Lock 20% Wholesale Price Online'}
                 </div>
-
-                <a
-                  href="tel:+971507117043"
-                  className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl text-base flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
-                >
-                  <Phone className="w-5 h-5" />
-                  <span>+971 50 711 7043</span>
-                </a>
 
                 <a
                   href="https://wa.me/971507117043?text=Hello%20Al%20Sharq!%20I%20want%20to%20reserve%20a%20flagship%20device%20at%2020%%20off%20market%20price."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 bg-brand-orange hover:bg-orange-600 text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                  className="px-6 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{isAr ? 'حجز فوري عبر واتساب' : 'Reserve on WhatsApp'}</span>
+                </a>
+
+                <a
+                  href="tel:+971507117043"
+                  className="px-6 py-3 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-red-600" />
+                  <span>+971 50 711 7043</span>
                 </a>
               </div>
 
@@ -1024,6 +1024,44 @@ export default function ShopPage() {
 
           {/* High-Quality Buyer Authority Guide & Schema-Backed SEO FAQ */}
           <ShopBuyerGuideAndSEO />
+
+          {/* Sharjah Mobile Market Comparison Table for Search Intent & Buyer Trust */}
+          <section className="mt-16 p-6 sm:p-8 rounded-[32px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-left">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#1E1E1E] dark:text-white mb-2 text-left">
+              Sharjah Mobile Market (Rolla) vs. Al Sharq Mobile Muwaileh
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-[1.55] text-left">
+              Shopping for sealed phones or repairs in the Sharjah mobile market? Compare factory warranty, VAT invoice clarity, and direct wholesale pricing before you drive into heavy traffic.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden">
+                <thead className="bg-slate-50 dark:bg-slate-800 text-[#1E1E1E] dark:text-white font-bold">
+                  <tr>
+                    <th className="p-4 border border-slate-200 dark:border-slate-700">Buyer Factor</th>
+                    <th className="p-4 border border-slate-200 dark:border-slate-700">Al Sharq Mobile (Muwaileh)</th>
+                    <th className="p-4 border border-slate-200 dark:border-slate-700">Typical Sharjah Mobile Market Kiosk</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-700 text-slate-700 dark:text-slate-300">
+                  <tr>
+                    <td className="p-4 font-bold text-[#1E1E1E] dark:text-white">Sealed Phone Pricing</td>
+                    <td className="p-4 font-bold text-red-600">Fixed 20% Below Mall Price</td>
+                    <td className="p-4">Unlisted, requires haggling</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-bold text-[#1E1E1E] dark:text-white">Warranty &amp; Invoice</td>
+                    <td className="p-4 text-emerald-600 font-semibold">Official 1-Yr Apple/Samsung + 90-Day Lab Warranty</td>
+                    <td className="p-4">Often verbal or 7-day shop check</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-bold text-[#1E1E1E] dark:text-white">Parking &amp; Access</td>
+                    <td className="p-4">Direct storefront parking on Fire Station Rd (5 mins from University City)</td>
+                    <td className="p-4">Congested Rolla paid parking</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           {/* Pre-Owned Devices Module */}
           <div className="mt-16">

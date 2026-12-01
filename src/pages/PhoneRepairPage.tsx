@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Battery, Plug, Droplet, Cpu, ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Clock, Award, HardDrive, Camera } from 'lucide-react';
+import { Smartphone, Battery, Plug, Droplet, Cpu, ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Clock, Award, HardDrive, Camera, Phone, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -113,7 +113,7 @@ export default function PhoneRepairPage({ onBookNow }: { onBookNow: (service?: s
         "@type": "ListItem",
         "position": 3,
         "name": "Phone Repair Services",
-        "item": "https://allsharq.com/services/phone-repair"
+        "item": "https://allsharq.com/phone-repair"
       }
     ]
   };
@@ -122,10 +122,10 @@ export default function PhoneRepairPage({ onBookNow }: { onBookNow: (service?: s
     <>
       <Helmet>
         <link rel="canonical" href="https://allsharq.com/phone-repair" />
-        <title>Expert Phone Repair in Sharjah | Same-Day Screen & Battery | Al Sharq</title>
-        <meta name="description" content="Certified mobile phone repair on Fire Station Road, Muwaileh, Sharjah. Same-day OLED screen replacement, battery health restoration, and micro-soldering with 90-day warranty." />
-        <meta property="og:title" content="Expert Phone Repair in Sharjah | Al Sharq Mobile Lab" />
-        <meta property="og:description" content="Same-day iPhone & Android repair in Muwaileh, Sharjah. Screens, batteries, charging ports, and water damage recovery." />
+        <title>Mobile Repair Near Me Sharjah (20-Min Fix) | Al Sharq</title>
+        <meta name="description" content="Walk-in mobile repair shop in Muwaileh, Sharjah. Same-day iPhone &amp; Samsung screen replacement from AED 120, battery swap &amp; water fix. 90-day warranty." />
+        <meta property="og:title" content="Mobile Repair Near Me Sharjah (20-Min Fix) | Al Sharq" />
+        <meta property="og:description" content="Walk-in mobile repair shop in Muwaileh, Sharjah. Same-day iPhone &amp; Samsung screen replacement from AED 120, battery swap &amp; water fix. 90-day warranty." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allsharq.com/phone-repair" />
         <script type="application/ld+json">
@@ -155,27 +155,69 @@ export default function PhoneRepairPage({ onBookNow }: { onBookNow: (service?: s
               <div className="inline-flex items-center justify-center p-3 bg-brand-orange/10 rounded-2xl mb-6">
                 <Smartphone className="w-8 h-8 text-brand-orange" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-brand-blue dark:text-white mb-6 leading-tight">
-                Phone Repair Services
+              <h1 className="text-4xl md:text-5xl font-black text-[#1E1E1E] dark:text-white mb-4 leading-tight text-left">
+                Mobile Repair Near Me &amp; Phone Lab Sharjah
               </h1>
-              <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
-                Expert Mobile Service
+              <h2 className="text-xl sm:text-2xl font-bold text-red-600 dark:text-red-400 mb-4 text-left">
+                20-Minute Walk-In Service in Muwaileh • Same-Day Screen &amp; Battery Fix
               </h2>
-              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed font-medium">
-                Welcome to Sharjah’s premier destination for smartphone restoration. Since 2014, Al Sharq Mobile Phone & Computer Trading LLC (Techfix & Gidgets) has specialized in precision mobile repairs, from same-day screen replacements for the latest iPhone and Samsung models to complex <a href="#logic-board" className="text-brand-orange hover:underline font-semibold">motherboard micro-soldering</a>. Our expert technicians use premium-grade parts to ensure your device performs like new. Trust our 12 years of experience to provide fast, reliable service backed by a 90-day warranty.
+              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-[1.55] text-left mb-6">
+                Welcome to Sharjah’s premier smartphone repair center on Fire Station Road, Muwaileh. Since 2014, Al Sharq Mobile has delivered same-day screen replacements, battery swaps, charging port fixes, and <a href="#logic-board" className="text-red-600 hover:underline font-semibold">motherboard micro-soldering</a> backed by a 90-day warranty.
               </p>
+
+              {/* Transparent Price & Conversion Strip */}
+              <div className="p-4 sm:p-6 rounded-[28px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm mb-6 text-left">
+                <div className="grid grid-cols-3 gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Screens From</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 120</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Batteries From</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 100</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Ports / Water</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 90</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => onBookNow('Mobile Repair')}
+                    className="flex-1 min-w-[180px] px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Book 20-Min Express Repair</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href="https://wa.me/971507117043?text=Hello%20Al%20Sharq%20Mobile!%20I%20need%20a%20phone%20repair%20quote%20in%20Sharjah."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-red-600" />
+                    <span>WhatsApp Quote</span>
+                  </a>
+                  <a
+                    href="tel:+971507117043"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-red-600" />
+                    <span>Call</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
             
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]"
+              className="relative rounded-[32px] overflow-hidden shadow-2xl aspect-[4/3]"
             >
-              <img loading="lazy" src="https://picsum.photos/seed/smartphone-repair-tech/800/600" 
-                alt="Expert Phone Repair Technician" 
+              <img loading="lazy" src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&q=80&w=1000&fm=webp" 
+                alt="Mobile repair technician fixing smartphone in Muwaileh Sharjah" 
                 className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
             </motion.div>

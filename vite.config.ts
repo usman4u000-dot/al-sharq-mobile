@@ -15,8 +15,8 @@ export default defineConfig(({mode}) => {
         name: 'dynamic-canonical-html',
         transformIndexHtml(html, ctx) {
           const rawPath = ctx.originalUrl || ctx.path || '/';
-          const cleanPath = rawPath.split('?')[0].replace(/^\/(en|ar)(\/|$)/, '/').replace(/\/$/, '') || '/';
-          const canonicalUrl = `https://allsharq.com${cleanPath === '/' ? '' : cleanPath}`;
+          let cleanPath = rawPath.split('?')[0].replace(/\/index\.html$/i, '/').replace(/^\/(en|ar)(\/|$)/, '/').replace(/\/$/, '') || '/';
+          const canonicalUrl = `https://allsharq.com${cleanPath === '/' ? '/' : cleanPath}`;
           return html
             .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
             .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`);

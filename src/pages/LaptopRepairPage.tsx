@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Laptop, Zap, Wrench, Monitor, HardDrive, ArrowRight, Cpu, ShieldCheck, CheckCircle2, Battery } from 'lucide-react';
+import { Laptop, Zap, Wrench, Monitor, HardDrive, ArrowRight, Cpu, ShieldCheck, CheckCircle2, Battery, Phone, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -200,8 +200,8 @@ export default function LaptopRepairPage({ onBookNow }: { onBookNow: (service?: 
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Laptop repair Sharjah",
-        "item": "https://allsharq.com/services/laptop-repair"
+        "name": "Laptop Repair Sharjah",
+        "item": "https://allsharq.com/laptop-repair"
       }
     ]
   };
@@ -214,8 +214,8 @@ export default function LaptopRepairPage({ onBookNow }: { onBookNow: (service?: 
     <>
       <Helmet>
         <link rel="canonical" href="https://allsharq.com/laptop-repair" />
-        <title>Laptop repair Sharjah | MacBook, Dell, HP, Lenovo | Al Sharq</title>
-        <meta name="description" content="Professional laptop repair in Sharjah. We fix MacBook Air, MacBook Pro, iMac, Microsoft Surface, Lenovo, Dell, HP, Asus, Acer, Gaming Laptops and more." />
+        <title>Laptop Repair Sharjah (Same-Day From AED 120) | Al Sharq</title>
+        <meta name="description" content="Fast laptop repair near you in Muwaileh, Sharjah. MacBook, Dell, HP &amp; Lenovo screens, hinges, SSD upgrades &amp; board repair in 60–90 mins. 90-day warranty." />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
         </script>
@@ -244,15 +244,58 @@ export default function LaptopRepairPage({ onBookNow }: { onBookNow: (service?: 
               <div className="inline-flex items-center justify-center p-3 bg-brand-orange/10 rounded-2xl mb-6">
                 <Laptop className="w-8 h-8 text-brand-orange" />
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-brand-blue dark:text-white mb-6 leading-tight">
-                Laptop repair Sharjah
+              <h1 className="text-4xl md:text-5xl font-black text-[#1E1E1E] dark:text-white mb-4 leading-tight text-left">
+                Laptop Repair Sharjah
               </h1>
-              <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
-                MacBook Repair and Support in Sharjah
+              <h2 className="text-xl sm:text-2xl font-bold text-red-600 dark:text-red-400 mb-4 text-left">
+                Same-Day MacBook, Dell, HP &amp; Lenovo Repair Near You
               </h2>
-              <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed font-medium">
-                Revive your tech with Sharjah’s most trusted computing specialists. At Al Sharq Mobile Phone & Computer Trading LLC (Techfix & Gidgets), we provide comprehensive solutions for <strong>MacBooks</strong>, <strong>Windows laptops</strong>, and <strong>Gaming PCs</strong>. Whether you need a high-speed SSD upgrade, expert logic board repairs, or a screen replacement, our team has over a decade of technical expertise.
+              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-[1.55] text-left mb-6">
+                Walk into our Muwaileh, Sharjah cleanroom lab (open 9AM–11PM) for certified <strong>MacBooks</strong>, <strong>Windows laptops</strong>, and <strong>Gaming PCs</strong> repairs. Screen swaps, structural hinge rebuilds, NVMe SSD upgrades, and logic board micro-soldering completed in 60–90 minutes with a 90-day warranty.
               </p>
+
+              {/* Transparent Price & Conversion Strip */}
+              <div className="p-4 sm:p-6 rounded-[28px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-left">
+                <div className="grid grid-cols-3 gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Hinge / Fan</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 120</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">NVMe SSD Boost</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 150</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase text-slate-500 block">Screens From</span>
+                    <span className="text-lg font-black text-[#1E1E1E] dark:text-white">AED 240</span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => onBookNow('Laptop Repair')}
+                    className="flex-1 min-w-[180px] px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Book Same-Day Laptop Fix</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href="https://wa.me/971507117043?text=Hello%20Al%20Sharq%20Mobile!%20I%20need%20a%20laptop%20repair%20quote%20in%20Sharjah."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-red-600" />
+                    <span>WhatsApp Quote</span>
+                  </a>
+                  <a
+                    href="tel:+971507117043"
+                    className="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[#1E1E1E] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center gap-1.5 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-red-600" />
+                    <span>Call</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
             
             <motion.div
@@ -374,7 +417,7 @@ export default function LaptopRepairPage({ onBookNow }: { onBookNow: (service?: 
 
           <ServiceFAQ 
             title="Frequently Asked Questions - Laptop Repair Sharjah"
-            pageUrl="https://allsharq.com/services/laptop-repair"
+            pageUrl="https://allsharq.com/laptop-repair"
             faqs={laptopFaqs} 
           />
 

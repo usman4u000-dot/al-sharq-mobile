@@ -19,12 +19,12 @@ const templateHtml = fs.readFileSync(templatePath, 'utf8');
 // 1. Service Route Metadata Map
 const serviceMetadata = {
   '/phone-repair': {
-    title: 'Expert Phone Repair Sharjah | Same-Day Smartphone Lab | Al Sharq Mobile',
-    description: 'Premier phone repair shop in Muwaileh, Sharjah. Same-day Apple, Samsung, Xiaomi screen replacement, battery swap, and motherboard repair with 90-day warranty.'
+    title: 'Mobile Repair Near Me Sharjah (20-Min Fix) | Al Sharq',
+    description: 'Walk-in mobile repair shop in Muwaileh, Sharjah. Same-day iPhone & Samsung screen replacement from AED 120, battery swap & water fix. 90-day warranty.'
   },
   '/mobile-repair': {
-    title: 'Mobile Repair Near Me Sharjah | Certified Electronics Lab | Al Sharq',
-    description: 'Fast mobile phone repair near University City Sharjah. Certified technicians for cracked screens, water damage, charging ports, and chip-level micro-soldering.'
+    title: 'Mobile Repair Near Me Sharjah (20-Min Fix) | Al Sharq',
+    description: 'Walk-in mobile repair shop near University City, Muwaileh, Sharjah. Same-day screen, battery, charging port & micro-soldering. 90-day warranty.'
   },
   '/iphone-repair': {
     title: 'iPhone Repair Sharjah | Official Specs & Logic Board Micro-Soldering | Al Sharq',
@@ -39,12 +39,12 @@ const serviceMetadata = {
     description: 'Sharjah premier MacBook Pro & Air repair laboratory. Component-level micro-soldering, liquid spill clean, keyboard replacement, and NAND SSD data recovery.'
   },
   '/laptop-repair': {
-    title: 'Laptop Repair Sharjah | Dell, HP, Lenovo, ASUS Motherboard Repair | Al Sharq',
-    description: 'Fast laptop repairs in Muwaileh, Sharjah. Hinge rebuilding, thermal repasting, GPU repair, Windows optimization, and high-speed NVMe SSD upgrades.'
+    title: 'Laptop Repair Sharjah (Same-Day From AED 120) | Al Sharq',
+    description: 'Fast laptop repair near you in Muwaileh, Sharjah. MacBook, Dell, HP & Lenovo screens, hinges, SSD upgrades & board repair in 60-90 mins. 90-day warranty.'
   },
   '/computer-repair': {
-    title: 'Computer & PC Repair Sharjah | Desktop & Workstation Tech Lab | Al Sharq',
-    description: 'Expert desktop PC, custom gaming rig, and all-in-one computer repair in Muwaileh, Sharjah. Power supply diagnosis, GPU repair, OS reinstallation, and NVMe SSD upgrades.'
+    title: 'Computer Repair Sharjah | PC, iMac & SSD Fix | Al Sharq',
+    description: 'Trusted computer & PC repair shop in Muwaileh, Sharjah. Custom gaming rigs, iMac, NVMe SSD upgrades, power supply & OS recovery. Open daily 9AM-11PM.'
   },
   '/screen-repair': {
     title: 'Cracked Phone Screen Repair Sharjah | 20-Minute Replacement | Al Sharq',
@@ -151,8 +151,8 @@ const serviceMetadata = {
     description: 'Pre-book your repair online for priority workbench access at our Muwaileh Sharjah laboratory. Instant WhatsApp confirmation.'
   },
   '/shop': {
-    title: 'Buy Phones & Accessories Sharjah | 20% Below Retail | Al Sharq Mobile',
-    description: 'Shop brand-new and certified pre-owned iPhone 18, 17, 16, Samsung Galaxy S26, tablets, GaN chargers, and shockproof cases in Sharjah.'
+    title: 'Mobile Shop Sharjah (20% Off Market) | Al Sharq Mobile',
+    description: 'Beat Sharjah Mobile Market prices! Sealed iPhone 18, S26 Ultra & MacBooks 20% below mall retail in Muwaileh. Instant cash trade-in & UAE/GCC delivery.'
   },
   '/product-category/tablet-accessories': {
     title: 'Tablet Accessories & Protection Hub Sharjah | Cases & Stylus | Al Sharq',
@@ -303,7 +303,7 @@ function buildPageHtml(routePath, title, description, schemaJson = null) {
     `<meta name="description" content="${escapeHtml(description)}" />`
   );
 
-  // Replace og:title & og:description
+  // Replace og:title, og:description & og:url
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
     `<meta property="og:title" content="${escapeHtml(title)}" />`
@@ -311,6 +311,10 @@ function buildPageHtml(routePath, title, description, schemaJson = null) {
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
     `<meta property="og:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${canonicalUrl}" />`
   );
 
   // Replace twitter:title & twitter:description
@@ -344,10 +348,102 @@ function escapeHtml(str) {
 
 let generatedCount = 0;
 
+// Route-specific AED pricing & FAQ rich snippets for Google SERP prominence
+const routeRichMeta = {
+  '/phone-repair': {
+    lowPrice: '90',
+    highPrice: '650',
+    faqs: [
+      { q: 'How much does mobile phone screen repair cost in Sharjah?', a: 'Screen repairs at Al Sharq Mobile in Muwaileh, Sharjah start from AED 120 for standard displays, with express 20–45 minute walk-in installation and a 90-day warranty.' },
+      { q: 'Where is the fastest mobile repair shop near University City Sharjah?', a: 'Al Sharq Mobile is located on Fire Station Road, Bldg 1017, Muwaileh Industrial Area, Sharjah (open daily 9AM–11PM, Fridays 4PM–11PM). Call +971 50 711 7043.' },
+      { q: 'Will my data stay safe during phone screen or battery replacement?', a: 'Yes, 100% of your photos, WhatsApp chats, and apps stay untouched during screen, battery, and charging port repairs.' }
+    ]
+  },
+  '/mobile-repair': {
+    lowPrice: '90',
+    highPrice: '650',
+    faqs: [
+      { q: 'Where can I find a reliable mobile repair shop near me in Sharjah?', a: 'Al Sharq Mobile in Muwaileh (Fire Station Road, Sharjah) offers walk-in 20-minute screen, battery, and USB-C charging port repair with free diagnostics and 90-day warranty.' },
+      { q: 'How fast is iPhone and Samsung battery replacement?', a: 'Zero-cycle genuine battery replacements take 15 to 20 minutes while you wait, starting from AED 100.' }
+    ]
+  },
+  '/laptop-repair': {
+    lowPrice: '120',
+    highPrice: '950',
+    faqs: [
+      { q: 'How much does laptop repair cost in Sharjah?', a: 'Broken laptop hinge rebuilds and cooling fan services start from AED 120, NVMe SSD upgrades from AED 150, and same-day Retina/FHD screen replacements from AED 240 at Al Sharq Mobile Muwaileh.' },
+      { q: 'Do you repair MacBook, Dell, HP, and Lenovo laptops same day?', a: 'Yes. Screen swaps, battery replacements, broken hinges, and SSD upgrades are completed in 60–90 minutes with a 90-day warranty.' },
+      { q: 'Can you recover data from a dead or liquid-damaged laptop in Sharjah?', a: 'Yes. Our cleanroom micro-soldering lab extracts files from NVMe SSDs and repairs shorted logic boards while keeping data private.' }
+    ]
+  },
+  '/computer-repair': {
+    lowPrice: '120',
+    highPrice: '1200',
+    faqs: [
+      { q: 'What computer repair services do you offer in Sharjah?', a: 'Al Sharq Mobile Muwaileh repairs desktop PCs, gaming rigs, iMacs, and workstations: free hardware diagnostics, Windows/macOS recovery (AED 120), NVMe SSD upgrades (AED 150+), PSU/GPU fixes, and motherboard soldering.' },
+      { q: 'Do you offer free diagnostics for slow or non-booting PCs?', a: 'Yes. Walk into our Muwaileh lab between 9AM and 11PM for a complimentary bench inspection before approving any repair cost.' }
+    ]
+  },
+  '/shop': {
+    lowPrice: '45',
+    highPrice: '9599',
+    faqs: [
+      { q: 'How do Al Sharq Mobile prices compare to Sharjah Mobile Market?', a: 'Al Sharq Mobile in Muwaileh sells sealed iPhone 18, Samsung S26 Ultra, and MacBook models at a flat 20% below mall retail with official UAE VAT invoices, 1-year brand warranty, and easy storefront parking.' },
+      { q: 'Can I trade in my used phone for cash in Sharjah?', a: 'Yes. Get an instant 15-minute hardware appraisal for cash or a +15% trade-in bonus toward a sealed flagship.' }
+    ]
+  }
+};
+
+// Inject root FAQPage rich schema directly into root dist/index.html
+try {
+  const rootFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What makes Al Sharq Mobile Sharjah different from typical mobile shops near me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Al Sharq Mobile on Fire Station Road, Muwaileh, Sharjah combines a 20% below-mall retail mobile shop with a certified Level-4 micro-soldering repair lab. Most screen and battery repairs take 20 minutes with a 90-day warranty."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are Al Sharq Mobile Sharjah opening hours and phone number?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open Saturday to Thursday 9:00 AM to 11:00 PM and Friday 4:00 PM to 11:00 PM at Bldg 1017, Fire Station Road, Muwaileh, Sharjah. Call or WhatsApp +971 50 711 7043."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do phone and laptop repairs cost at Al Sharq Mobile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Walk-in diagnostics are free. Phone charging port and hinge fixes start from AED 90–120, smartphone screens from AED 120, and NVMe laptop SSD upgrades from AED 150."
+        }
+      }
+    ]
+  };
+  let rootHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  if (!rootHtml.includes('"@type":"FAQPage"') && !rootHtml.includes('"@type": "FAQPage"')) {
+    rootHtml = rootHtml.replace(
+      '</head>',
+      `\n    <!-- Root FAQPage Structured Data -->\n    <script type="application/ld+json">\n${JSON.stringify(rootFaqSchema, null, 2)}\n    </script>\n</head>`
+    );
+    fs.writeFileSync(path.join(distDir, 'index.html'), rootHtml, 'utf8');
+  }
+} catch (err) {
+  console.warn('Warning injecting root FAQ schema:', err);
+}
+
 // 4. Generate Service Routes
 for (const [routePath, meta] of Object.entries(serviceMetadata)) {
   const targetDir = path.join(distDir, routePath.replace(/^\//, ''));
   fs.mkdirSync(targetDir, { recursive: true });
+
+  const rich = routeRichMeta[routePath];
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -366,6 +462,15 @@ for (const [routePath, meta] of Object.entries(serviceMetadata)) {
         "addressCountry": "AE"
       }
     },
+    ...(rich ? {
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "AED",
+        "lowPrice": rich.lowPrice,
+        "highPrice": rich.highPrice,
+        "offerCount": "6"
+      }
+    } : {}),
     "areaServed": [
       { "@type": "City", "name": "Sharjah" },
       { "@type": "City", "name": "Dubai" },
@@ -373,7 +478,27 @@ for (const [routePath, meta] of Object.entries(serviceMetadata)) {
     ]
   };
 
-  const html = buildPageHtml(routePath, meta.title, meta.description, serviceSchema);
+  let html = buildPageHtml(routePath, meta.title, meta.description, serviceSchema);
+
+  if (rich?.faqs?.length) {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": rich.faqs.map(item => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a
+        }
+      }))
+    };
+    html = html.replace(
+      '</head>',
+      `\n    <!-- Route FAQPage Rich Snippet Schema -->\n    <script type="application/ld+json">\n${JSON.stringify(faqSchema, null, 2)}\n    </script>\n</head>`
+    );
+  }
+
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
   generatedCount++;
 }

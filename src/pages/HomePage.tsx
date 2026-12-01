@@ -179,10 +179,10 @@ export default function HomePage({ onBookNow }: HomePageProps) {
   return (
     <>
       <Helmet>
-        <title>Fast Laptop & Mobile Repair Sharjah | MacBook Micro-Soldering | Al Sharq</title>
-        <meta name="description" content="Certified electronics repair center on Fire Station Road, Muwaileh, Sharjah. Same-day iPhone and Samsung screen replacement, MacBook logic board micro-soldering, printer service, and data recovery backed by a 90-day warranty." />
-        <meta property="og:title" content="Fast Laptop & Mobile Repair Sharjah | Al Sharq Lab" />
-        <meta property="og:description" content="Certified electronics repair in Muwaileh, Sharjah. iPhone, Samsung, MacBook logic board micro-soldering, and printer repairs with 90-day warranty." />
+        <title>Al Sharq Mobile Sharjah | Mobile Shop &amp; 20-Min Repair</title>
+        <meta name="description" content="Al Sharq Mobile Muwaileh, Sharjah: Buy sealed phones 20% off mall price + 20-min screen, battery &amp; laptop repair. 90-day warranty. Open 9AM–11PM." />
+        <meta property="og:title" content="Al Sharq Mobile Sharjah | Mobile Shop &amp; 20-Min Repair" />
+        <meta property="og:description" content="Al Sharq Mobile Muwaileh, Sharjah: Buy sealed phones 20% off mall price + 20-min screen, battery &amp; laptop repair. 90-day warranty." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allsharq.com/" />
         <meta name="twitter:card" content="summary_large_image" />
